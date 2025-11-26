@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { display:flex; justify-content:center; align-items:center; height:100vh; background:linear-gradient(135deg,#f6d365,#fda085); }
+  .container { background:#fff; padding:30px 40px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.2); text-align:center; max-width:400px; width:90%; }
+  h1 { margin-bottom:20px; color:#333; }
+  .scoreboard { display:flex; justify-content:space-around; margin-bottom:20px; font-weight:bold; }
+  .choices { display:flex; justify-content:space-between; margin-bottom:20px; }
+  .choice { padding:10px 15px; border:none; border-radius:10px; cursor:pointer; background-color:#ffb347; color:#fff; flex:1; margin:0 5px; transition:0.3s; }
+  .choice:hover { background-color:#ffcc70; transform:scale(1.05); }
+  .result { margin-bottom:20px; font-size:1.2em; min-height:40px; font-weight:bold; color:#333; transition: color 0.3s; }
+  #reset-btn { padding:8px 20px; border:none; border-radius:8px; background-color:#ff6b6b; color:#fff; cursor:pointer; font-size:1em; transition:0.3s; }
+  #reset-btn:hover { background-color:#ff4b4b; transform:scale(1.05); }
+  @media(max-width:400px){ .choices{ flex-direction:column; } .choice{ margin:5px 0; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Rock Paper Scissors</h1>
+  <div class="scoreboard">
+    <div>Player: <span id="player-score">0</span></div>
+    <div>Computer: <span id="computer-score">0</span></div>
+  </div>
+  <div class="choices">
+    <button class="choice" data-choice="rock">✊ Rock</button>
+    <button class="choice" data-choice="paper">✋ Paper</button>
+    <button class="choice" data-choice="scissors">✌️ Scissors</button>
+  </div>
+  <div class="result"><p id="result-text">Make your choice!</p></div>
+  <button id="reset-btn">Reset Game</button>
+</div>
+
+<script>
+const choices = document.querySelectorAll('.choice');
+const playerScoreSpan = document.getElementById('player-score');
+const computerScoreSpan = document.getElementById('computer-score');
+const resultText = document.getElementById('result-text');
+const resetBtn = document.getElementById('reset-btn');
+
+let playerScore = 0;
+let computerScore = 0;
+const options = ['rock','paper','scissors'];
+
+function getComputerChoice(){ return options[Math.floor(Math.random()*options.length)]; }
+
+function playRound(playerChoice){
+  const computerChoice = getComputerChoice();
+  let result='';
+  if(playerChoice===computerChoice) result=`It's a tie! You both chose ${playerChoice}.`;
+  else if(
+    (playerChoice==='rock'&&computerChoice==='scissors')||
+    (playerChoice==='paper'&&computerChoice==='rock')||
+    (playerChoice==='scissors'&&computerChoice==='paper')
+  ){ result=`You win! ${playerChoice} beats ${computerChoice}.`; playerScore++; }
+  else{ result=`You lose! ${computerChoice} beats ${playerChoice}.`; computerScore++; }
+
+  playerScoreSpan.textContent=playerScore;
+  computerScoreSpan.textContent=computerScore;
+  resultText.textContent=result;
+
+  const colors=['#ff0000','#00ff00','#0000ff','#ff7f50','#800080','#228b22'];
+  resultText.style.color=colors[Math.floor(Math.random()*colors.length)];
+}
+
+choices.forEach(choice=>{
+  choice.addEventListener('click',()=>{ playRound(choice.dataset.choice); });
+});
+
+resetBtn.addEventListener('click',()=>{
+  playerScore=0; computerScore=0;
+  playerScoreSpan.textContent=0;
+  computerScoreSpan.textContent=0;
+  resultText.textContent='Make your choice!';
+  resultText.style.color='#333';
+});
+</script>
+
+</body>
+</html>
